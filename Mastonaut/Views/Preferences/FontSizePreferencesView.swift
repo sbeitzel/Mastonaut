@@ -19,6 +19,9 @@ struct FontSizePreferencesView: View {
 		GridItem(.fixed(380), alignment: .leading),
 	]
 
+	// FontPicker's icon is resizable, so without a fixed height it grows to fill the pane.
+	private let fontPickerHeight: CGFloat = 24
+
 	var body: some View {
 		LazyVGrid(columns: columns) {
 			Text("Status font size:")
@@ -26,6 +29,7 @@ struct FontSizePreferencesView: View {
 			HStack {
 				FontPicker("", selection: $statusFont)
 					.padding(.leading, -7) // FontPicker shows its own label, which we don't want
+					.frame(height: fontPickerHeight)
 
 				Button("Reset") {
 					statusFont = MastonautPreferences.defaultStatusFont
@@ -39,6 +43,7 @@ struct FontSizePreferencesView: View {
 			HStack {
 				FontPicker("", selection: $focusedStatusFont)
 					.padding(.leading, -7) // FontPicker shows its own label, which we don't want
+					.frame(height: fontPickerHeight)
 
 				Button("Reset") {
 					focusedStatusFont = MastonautPreferences.defaultFocusedStatusFont
